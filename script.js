@@ -2,35 +2,35 @@
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 
-  function activate(tab, moveFocus = false) {
+  function selectTab(tab, focus = false) {
     tabs.forEach((item) => {
-      const selected = item === tab;
-      item.classList.toggle('is-active', selected);
-      item.setAttribute('aria-selected', String(selected));
-      item.tabIndex = selected ? 0 : -1;
+      const active = item === tab;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
     });
     panels.forEach((panel) => {
-      const selected = panel.id === tab.dataset.tab;
-      panel.hidden = !selected;
-      panel.classList.toggle('is-active', selected);
+      const active = panel.id === tab.dataset.panel;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
     });
-    if (moveFocus) tab.focus();
+    if (focus) tab.focus();
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', (event) => {
-      let nextIndex = index;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      let next = index;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
       else return;
       event.preventDefault();
-      activate(tabs[nextIndex], true);
+      selectTab(tabs[next], true);
     });
   });
 
-  const year = document.getElementById('current-year');
+  const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
